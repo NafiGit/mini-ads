@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo publisher page</title>
+<style>
+  body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; font-family: Georgia, serif; line-height: 1.6; }
+  .spacer { height: 120vh; color: #999; }
+</style>
+</head>
+<body>
+<h1>Trail Running Weekly</h1>
+<p>A pretend publisher page. The boxes below are filled by the mini-ads tag.</p>
+
+<div data-miniads-slot="top" data-page="sports" data-kw="running shoes" data-n="2"></div>
+
+<p>Article text goes here. Scroll down to the second slot. Its view beacon only
+fires after half of the ad has been on screen for a full second.</p>
+<div class="spacer">(scroll)</div>
+
+<div data-miniads-slot="bottom" data-page="sports"></div>
+
+<script src="/static/tag.js" async></script>
+</body>
+</html>
