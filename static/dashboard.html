@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mini-ads dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #07080c; color: #eee; }
+  h1 { color: #FFD60A; font-size: 1.4rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid #333; text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: #FFD60A; }
+  .muted { color: #999; }
+</style>
+</head>
+<body>
+<h1>mini-ads report</h1>
+<p class="muted">All time totals from <code>/report</code>. Refreshes every 5 seconds.</p>
+<table>
+  <thead><tr><th>Campaign</th><th>Advertiser</th><th>Impr.</th><th>Viewable</th><th>Clicks</th>
+  <th>CTR</th><th>Spend</th><th>Avg CPC</th><th>eCPM</th><th>Budget/day</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p class="muted" id="invalid"></p>
+<script>
+function esc(s) { var d = document.createElement("div"); d.textContent = String(s); return d.innerHTML; }
+function load() {
+  fetch("/report").then(function (r) { return r.json(); }).then(function (d) {
+    document.getElementById("rows").innerHTML = d.campaigns.map(function (c) {
+      return "<tr><td>" + esc(c.campaign) + "</td><td>" + esc(c.advertiser) + "</td><td>" +
+        c.impressions + "</td><td>" + c.viewable + "</td><td>" + c.clicks + "</td><td>" +
+        (c.ctr * 100).toFixed(2) + "%</td><td>" + c.spend.toFixed(2) + "</td><td>" +
+        c.avg_cpc.toFixed(2) + "</td><td>" + c.ecpm.toFixed(2) + "</td><td>" +
+        c.daily_budget.toFixed(2) + "</td></tr>";
+    }).join("");
+    document.getElementById("invalid").textContent =
+      "Invalid clicks: " + JSON.stringify(d.invalid_clicks);
+  });
+}
+load();
+setInterval(load, 5000);
+</script>
+</body>
+</html>
